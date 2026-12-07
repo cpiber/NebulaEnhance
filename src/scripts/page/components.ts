@@ -39,10 +39,10 @@ export const defaultPositions: Record<Comp, number> = {
   'time': 4,
   'speeddial': -8,
 };
-export const toSorted = (settings: Partial<Settings>, includeDisabled = false) => [...builtin, ...ours]
+export const toSorted = (settings: Partial<Settings>, includeDisabled = false) => [ ...builtin, ...ours ]
   .filter(c => includeDisabled || (settings[c]?.enabled ?? true))
   .sort((a, b) => (settings[a]?.position ?? defaultPositions[a]) - (settings[b]?.position ?? defaultPositions[b]));
-export const minMaxPos = (settings: Partial<Settings>, includeDisabled = false) => [...builtin, ...ours]
+export const minMaxPos = (settings: Partial<Settings>, includeDisabled = false) => [ ...builtin, ...ours ]
   .filter(c => includeDisabled || (settings[c]?.enabled ?? true))
   .reduce((acc, c) => {
     const cur = (settings[c]?.position ?? defaultPositions[c]);

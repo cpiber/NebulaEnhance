@@ -125,13 +125,6 @@ const doVideoActions = debounce(() => {
   }
 }, 500);
 
-const videoHoverLink = (e: HTMLElement) => {
-  // check if element is the image in a video link
-  const outer = e.closest('[data-icon-hover-trigger]');
-  if (outer === null)
-    return null;
-  return outer.querySelector(videoselector);
-};
 const hover = (e: MouseEvent) => {
   const target = e.target as HTMLElement;
   if (target.tagName === 'TIME' && target.hasAttribute('datetime')) return timeHover(target as HTMLTimeElement);
