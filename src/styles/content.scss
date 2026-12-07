@@ -1,7 +1,6 @@
 @use 'helpers/mixins';
-@use 'queue/queue';
-@use 'queue/queue_share';
 @use 'helpers/variables';
+@use 'helpers/shared';
 
 a[href='/videos/_dummy_episode_'] {
   &,
@@ -60,73 +59,6 @@ a[href^='/videos/'][aria-hidden] {
   grid-area: follow;
   align-self: center;
   margin-left: -40px;
-}
-
-.enhancer-queueButton {
-  top: 24px !important;
-  bottom: unset;
-  line-height: 0;
-  opacity: 0;
-  pointer-events: initial;
-
-  &%hover {
-    opacity: 1;
-  }
-
-  @include mixins.hov {
-    @extend %hover;
-
-    svg {
-      #main {
-        fill: white;
-        fill: currentcolor;
-      }
-
-      #inner {
-        fill: none;
-      }
-    }
-
-    div.text {
-      display: inherit;
-    }
-  }
-
-  $self: &;
-
-  @at-root [data-icon-hover-trigger] {
-    @include mixins.hov {
-      #{$self} {
-        @extend %hover;
-      }
-    }
-  }
-
-  svg {
-    width: 19px;
-    height: 19px;
-    padding: 3px;
-    pointer-events: initial;
-
-    #inner,
-    #outline {
-      fill: white;
-      fill: currentcolor;
-    }
-
-    #main {
-      fill: none;
-    }
-  }
-
-  @include mixins.mobile {
-    opacity: 1;
-
-    div {
-      background-color: black;
-      color: white;
-    }
-  }
 }
 
 .enhancer-hiddenVideo {
@@ -283,25 +215,6 @@ div.enhancer-tooltip {
   &.enhancer-hide-remaining .enhancer-time-remaining,
   &.enhancer-hide-current .enhancer-time-current {
     display: none;
-  }
-}
-
-.enhancer-queue-control {
-  &.disabled {
-    pointer-events: none;
-    opacity: 0.4;
-  }
-
-  &-prev svg {
-    transform: scaleX(-1);
-  }
-
-  svg {
-    height: 16px;
-  }
-
-  path {
-    fill: currentcolor;
   }
 }
 
