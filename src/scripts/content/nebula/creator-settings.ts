@@ -44,8 +44,10 @@ export const addCreatorSettings = async () => {
   const h1 = document.querySelector('#root h1');
   const container = h1?.parentElement;
   if (!container) {
+    // originals
     const startWatching = document.querySelector('a[href^="/videos/"] > svg');
-    const buttonContainer = startWatching?.parentElement?.parentElement?.nextElementSibling;
+    // if trailer button is present, there will be a sibling with a container. Otherwise, just place it next to the follow button without container
+    const buttonContainer = startWatching?.parentElement?.parentElement?.nextElementSibling ?? startWatching?.parentElement?.parentElement?.parentElement;
     if (!buttonContainer) return;
 
     const divSettings = buttonContainer.appendChild(document.createElement('div'));
