@@ -5,7 +5,9 @@ export type PlayerComponentSetting = {
 };
 
 export const builtin = [
+  'queue-prev',
   'toggle-play-button',
+  'queue-next',
   'volume-toggle-button',
   'time',
   'auto-play-switch',
@@ -17,8 +19,6 @@ export const builtin = [
   'fullscreen-mode-button',
 ] as const;
 export const ours = [
-  'queue-prev',
-  'queue-next',
   'speeddial',
 ] as const;
 type Comp = (typeof builtin | typeof ours)[number];
@@ -39,10 +39,10 @@ export const defaultPositions: Record<Comp, number> = {
   'time': 4,
   'speeddial': -8,
 };
-export const toSorted = (settings: Partial<Settings>, includeDisabled = false) => [ ...builtin, ...ours ]
+export const toSorted = (settings: Partial<Settings>, includeDisabled = false) => [...builtin, ...ours]
   .filter(c => includeDisabled || (settings[c]?.enabled ?? true))
   .sort((a, b) => (settings[a]?.position ?? defaultPositions[a]) - (settings[b]?.position ?? defaultPositions[b]));
-export const minMaxPos = (settings: Partial<Settings>, includeDisabled = false) => [ ...builtin, ...ours ]
+export const minMaxPos = (settings: Partial<Settings>, includeDisabled = false) => [...builtin, ...ours]
   .filter(c => includeDisabled || (settings[c]?.enabled ?? true))
   .reduce((acc, c) => {
     const cur = (settings[c]?.position ?? defaultPositions[c]);
@@ -56,8 +56,8 @@ export const setDefaultIds = () => {
   const left = document.querySelectorAll('#video-controls > :last-child > :first-child > *');
   const right = document.querySelectorAll('#video-controls > :last-child > :nth-child(2) > *');
   console.dev.debug('Player elements left', left, 'right', right);
-  if (left.length != 3)
-    throw new Error(`Expected three buttons on left, got ${left.length}`);
+  if (left.length != 3 && left.length != 5)
+    throw new Error(`Expected 3 or 5 buttons on left, got ${left.length}`);
   const hasChromecast = document.querySelector('#video-controls [aria-label="Chromecast"]');
   if (hasChromecast) {
     if (right.length != 6 && right.length != 7)
@@ -65,12 +65,15 @@ export const setDefaultIds = () => {
   } else if (right.length != 5 && right.length != 6)
     throw new Error(`No Chromecast detected, expected 5 or 6 buttons on right, got ${right.length}`);
   const expectNoSubtitle = hasChromecast ? right.length === 6 : right.length === 5;
-  const givenLeft = builtin.slice(0, left.length);
-  const givenRight = builtin.slice(left.length)
+  const givenLeft = builtin.slice(0, 5)
+    .filter(left.length === 3 ? e => e.indexOf('queue') < 0 : () => true);
+  const givenRight = builtin.slice(5)
     .filter(hasChromecast ? () => true : e => e != 'chromecast-button')
     .filter(expectNoSubtitle ? e => e != 'subtitles-toggle-button' : () => true);
+  if (givenLeft.length != left.length)
+    throw new Error(`Logic error (left), found ${left.length} expected ${givenLeft.length}`);
   if (givenRight.length != right.length)
-    throw new Error(`Logic error, found ${right.length} expected ${givenRight.length}`);
+    throw new Error(`Logic error (right), found ${right.length} expected ${givenRight.length}`);
   for (let i = 0; i < left.length; ++i)
     (left[i].querySelector('button') || left[i]).id = givenLeft[i];
   for (let i = 0; i < right.length; ++i)

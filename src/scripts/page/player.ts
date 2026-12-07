@@ -113,8 +113,8 @@ const initPlayer = async () => {
     }
     await addPlayerControls(player);
 
-    // TODO: detect Nebula queue and make autoplayQueue work
-    player.autoplay = autoplay || (autoplayQueue);
+    const inQueue = !!document.querySelector('[aria-label="queue"i]');
+    player.autoplay = autoplay || (autoplayQueue && inQueue);
     try {
       if (player.autoplay) await player.play();
       else player.pause();
@@ -209,11 +209,7 @@ const addPlayerControls = async (player: Player) => {
     }
     for (let i = 0; i < oursComponents.length; i++) {
       if (ours[i] !== null) continue;
-      if (oursComponents[i] === 'queue-prev') {
-        // TODO: map to Nebula button?
-      } else if (oursComponents[i] === 'queue-next') {
-        // TODO: map to Nebula button?
-      } else if (oursComponents[i] === 'speeddial') {
+      if (oursComponents[i] === 'speeddial') {
         ours[i] = await createSpeedDial(player, options);
         left.appendChild(ours[i]);
       } else {
