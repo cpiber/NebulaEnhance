@@ -1,15 +1,10 @@
-import iconWatchLater from '../../../icons/watchlater.svg';
-import { enqueueChannelVideos } from '../../helpers/api';
-import { creatorLink, isPlusContent, isWatchProgress, queueBottonLocation, uploadDurationLocation, uploadTimeLocation, watchLaterLocation, watchProgressLocation } from '../../helpers/locations';
-import { BrowserMessage, calcOuterBounds, clone, creatorRegex, debounce, devClone, devExport, explicitHistoryPageRegex, getBase, getBrowserInstance, getFromStorage, injectScript, isMobile, isVideoListPage, isVideoPage, parseDuration, setToStorage, toTimeString, uploadIsBefore, uploadIsLongerThan, videoUrlMatch, videoselector, ytvideo } from '../../helpers/sharedExt';
+import { creatorLink, isPlusContent, isWatchProgress, uploadDurationLocation, uploadTimeLocation, watchProgressLocation } from '../../helpers/locations';
+import { BrowserMessage, calcOuterBounds, debounce, explicitHistoryPageRegex, getBase, getBrowserInstance, getFromStorage, injectScript, isVideoListPage, isVideoPage, parseDuration, setToStorage, toTimeString, uploadIsBefore, uploadIsLongerThan, videoselector, ytvideo } from '../../helpers/sharedExt';
 import { loadPrefix, xhrPrefix } from '../../page/dispatcher';
-import { Queue } from '../queue';
 import { CreatorSettings, addCreatorSettings, init as initCreator } from './creator-settings';
 import { handle } from './message';
 
 const msg = getBrowserInstance().i18n.getMessage;
-const addToQueue = msg('pageAddToQueue');
-const addAllToQueue = msg('pageAddAllToQueue');
 
 const optionsDefaults = {
   youtube: false,
@@ -47,9 +42,7 @@ export const nebula = async () => {
 
   // attach listeners
   window.addEventListener('message', handle);
-  window.addEventListener('hashchange', hashChange);
   document.addEventListener(`${loadPrefix}-video`, maybeLoadComments);
-  document.addEventListener(`${loadPrefix}-creator`, createLinkForAll);
   document.addEventListener(`${loadPrefix}-creator`, addCreatorSettings);
   document.addEventListener(loadPrefix, doVideoActions);
   document.addEventListener(xhrPrefix, doVideoActions);
@@ -61,10 +54,6 @@ export const nebula = async () => {
   await injectScript(getBrowserInstance().runtime.getURL('/scripts/player.js'), document.body);
 
   // start up own content
-  const queue = Queue.get(); // initialize
-  await hashChange();
-  await queue.setupHistory();
-  await queue.restoreStorage();
   await maybeLoadComments();
 
   // inject custom script (if available)
@@ -85,20 +74,6 @@ export const nebula = async () => {
     setStyles();
     maybeLoadComments();
   });
-
-  // debug code
-  // rollup optimizes everything that relies on __DEV__ out
-  // but because of potential side-effects in queue[key] and v.bind(queue),
-  // we need to explicitly guard here
-  if (!__DEV__) return;
-  devClone('queue', {});
-  Object.keys(queue).forEach(key => {
-    const v = queue[key];
-    const str = Object.prototype.toString.call(v);
-    if (typeof v === 'function') devClone(key, v.bind(queue), 'queue');
-    else if (str !== '[object Object]') devExport(key, () => queue[key], 'queue');
-    else devExport(key, () => clone(queue[key]), 'queue');
-  });
 };
 
 const setStyles = () => {
@@ -117,9 +92,6 @@ const setStyles = () => {
 
 const doVideoActions = debounce(() => {
   console.dev.debug('Video actions');
-  // add links on mobile to substitute hover
-  if (isMobile())
-    Array.from(document.querySelectorAll<HTMLTimeElement>(`${videoselector} time`)).forEach(createLink);
   // hide creators
   if (isVideoListPage()) {
     const cb = () => {
@@ -163,26 +135,8 @@ const videoHoverLink = (e: HTMLElement) => {
 const hover = (e: MouseEvent) => {
   const target = e.target as HTMLElement;
   if (target.tagName === 'TIME' && target.hasAttribute('datetime')) return timeHover(target as HTMLTimeElement);
-  const link = videoHoverLink(target);
-  if (link === null)
-    return;
-  createLink(link.querySelector('img'));
 };
-const createLink = (img: HTMLImageElement | HTMLTimeElement): void => {
-  if (!img || queueBottonLocation(img).querySelector('.enhancer-queueButton') !== null)
-    return; // queue button exists
-  // create queue button
-  const later = document.createElement('div');
-  const watch = watchLaterLocation(img);
-  const inner = watch?.firstElementChild;
-  const text = inner?.lastElementChild;
-  if (!watch || !inner || !text || typeof text.className !== 'string')
-    return console.dev.error('Expected nebula watch-later button', img, later, watch, inner, text), undefined;
-  later.innerHTML = `<div class="${inner.className}" data-saved="true"><div class="${text.className} text">${addToQueue}</div>${iconWatchLater}</div>`;
-  later.className = `${watch.className} enhancer-queueButton`;
-  watch.after(later);
-  watch.classList.add('nebula-watch-later');
-};
+
 const timeHover = (e: HTMLTimeElement) => {
   const time = new Date(e.dateTime).toLocaleString().replace(/(\d{1,2}:\d{2}):\d{2}/, '$1'); // remove seconds
   if (!time || isNaN(new Date(e.dateTime).getTime())) return;
@@ -194,60 +148,10 @@ const timeHover = (e: HTMLTimeElement) => {
 };
 
 const click = async (e: MouseEvent) => {
-  const q = Queue.get();
   const target = e.target as HTMLElement;
-
-  if (target.closest('.nebula-watch-later'))
-    return;
 
   if (target.closest('#root [role="listbox"]') && location.pathname.startsWith('/settings/preferences'))
     return setTimeout(changeTheme, 0);
-
-  const addAll = target.closest('.enhancer-queueButtonAll');
-  if (addAll !== null) {
-    e.preventDefault();
-    const creator = window.location.pathname.match(creatorRegex)[1];
-    document.body.style.cursor = 'wait';
-    (document.activeElement as HTMLElement).blur();
-    // Queue.get().set(await getChannelVideos(creator));
-    await enqueueChannelVideos(Queue.get(), creator);
-    document.body.style.cursor = '';
-    return;
-  }
-
-  const later = target.closest('.enhancer-queueButton');
-  const link = target.closest<HTMLAnchorElement>(videoselector);
-  if (link === null)
-    return;
-  const name = link.getAttribute('href').substring(8);
-  // extract and store information on video
-  await q.addToStore(name, link);
-  // no queue and video clicked
-  if (q.isEmpty() && later === null)
-    return;
-  // always prevent going to video
-  e.preventDefault();
-  if (later !== null) {
-    // queue button clicked
-    q.enqueue(name);
-  } else {
-    // video clicked
-    q.enqueueNow(name);
-    q.gotoNext();
-  }
-};
-
-const hashChange = async () => {
-  const current = window.location.pathname.match(videoUrlMatch);
-  const hash = window.location.hash.match(/^#([A-Za-z0-9\-_]+(?:,[A-Za-z0-9\-_]+)*)$/);
-  if (!hash)
-    return; // invalid video list
-  // extract comma separated list of friendly-names from hash
-  const q = hash[1].split(',');
-  const cur = current ? current[1] : undefined;
-  console.dev.debug('queue:', q, '\ncurrent:', cur);
-  await Queue.get().set(q, cur);
-  console.debug('Queue: loaded from hash');
 };
 
 const maybeLoadComments = () => {
@@ -293,20 +197,6 @@ const loadComments = async () => {
     buttons[1].after(er);
   }
   console.debug('Loading comments done.');
-};
-
-const createLinkForAll = () => {
-  document.querySelector('.enhancer-queueButtonAll')?.remove();
-  const container = document.querySelector('main > p + div');
-  if (!container)
-    return;
-
-  const link = !container.children.length ? document.createElement('a') : container.children[0].cloneNode(true) as HTMLAnchorElement;
-  link.innerHTML = iconWatchLater;
-  link.href = '#';
-  link.title = addAllToQueue;
-  link.classList.add('enhancer-queueButton', 'enhancer-queueButtonAll');
-  container.appendChild(link);
 };
 
 const changeTheme = () => {

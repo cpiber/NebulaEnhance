@@ -1,5 +1,4 @@
-import { Event, Message, getBrowserInstance, getFromStorage, isQueueMessage, parseTypeObject, replyMessage } from '../../helpers/sharedExt';
-import { Queue } from '../queue';
+import { Event, Message, getBrowserInstance, getFromStorage, parseTypeObject, replyMessage } from '../../helpers/sharedExt';
 
 type Msg = { type: string, name?: string, [key: string]: any; };
 
@@ -17,9 +16,6 @@ export const handle = (e: MessageEvent) => {
     return true; // ignore replies and events
   console.dev.debug('Handling message', msg);
 
-  if (isQueueMessage(msg.type))
-    return Queue.get().handleMessage(e, msg), true;
-
   let promise: Promise<any>;
   switch (msg.type) {
     case Message.GET_STORAGE:
@@ -27,14 +23,6 @@ export const handle = (e: MessageEvent) => {
       break;
     case Message.GET_MESSAGE:
       promise = Promise.resolve(getBrowserInstance().i18n.getMessage(msg.message));
-      break;
-    case Message.GET_QSTATUS:
-      promise = Promise.resolve({
-        canNext: Queue.get().canGoNext(),
-        canPrev: Queue.get().canGoPrev(),
-        position: Queue.get().position,
-        length: Queue.get().length,
-      });
       break;
     case Message.REGISTER_LISTENER:
       registerListener(e, msg);
@@ -49,9 +37,6 @@ export const handle = (e: MessageEvent) => {
 
 const registerListener = (e: MessageEvent, msg: Msg) => {
   switch (msg.event) {
-    case Event.QUEUE_CHANGE:
-      Queue.get().onChange(() => replyMessage(e, msg.name, { canNext: Queue.get().canGoNext(), canPrev: Queue.get().canGoPrev() }));
-      break;
     case Event.STORAGE_CHANGE:
       getBrowserInstance().storage.onChanged.addListener((...args) => replyMessage(e, msg.name, args));
       break;

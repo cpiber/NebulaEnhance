@@ -435,42 +435,6 @@
     "message": "Warning: Caps-Lock is enabled, some keybinds may not work properly",
     "description": "Notification text for when CapsLock is on"
   },
-  "pageAddToQueue": {
-    "message": "Add to queue",
-    "description": "Hidden hint for queue button."
-  },
-  "pageAddAllToQueue": {
-    "message": "Add all to queue",
-    "description": "Hidden hint for queue all button."
-  },
-  "pageNothingToPlay": {
-    "message": "Nothing to play",
-    "description": "Title for queue when nothing selected."
-  },
-  "pageShareQueue": {
-    "message": "Share",
-    "description": "Title for share queue popup."
-  },
-  "pageShareLink": {
-    "message": "Link",
-    "description": "Label for share input with link."
-  },
-  "pageShareStartHere": {
-    "message": "Start at this title",
-    "description": "Whether to start with the current title when sharing."
-  },
-  "pageQueueClearConfirm": {
-    "message": "Really clear queue?",
-    "description": "Confirmation question for clearing queue."
-  },
-  "pageQueueNext": {
-    "message": "Next",
-    "description": "Player hint for next in queue."
-  },
-  "pageQueuePrev": {
-    "message": "Previous",
-    "description": "Player hint for previous in queue."
-  },
   "pageWatchOnNebula": {
     "message": "Watch on Nebula",
     "description": "Watch on Nebula button on youtube."

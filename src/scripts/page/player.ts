@@ -1,7 +1,6 @@
 import type { History } from 'history';
 import { Settings, builtin as builtinComponents, slot as componentSlot, toSorted as componentsSorted, ours as oursComponents, setDefaultIds } from './components';
 import { findTime } from './components/htmlhelper';
-import createQueueButton, { toggleQueueButton } from './components/queue';
 import createSpeedDial from './components/speeddial';
 import attachVolumeText, { toggleVolumeShow } from './components/volume';
 import { init as initDispatch, loadPrefix, navigatePrefix } from './dispatcher';
@@ -114,15 +113,8 @@ const initPlayer = async () => {
     }
     await addPlayerControls(player);
 
-    const { canNext, canPrev, length: queueLen } = await sendMessage(Message.GET_QSTATUS);
-    console.debug('canGoNext?', canNext, 'canGoPrev?', canPrev, 'queueLen:', queueLen);
-    try {
-      updatePlayerControls(player, canNext, canPrev);
-    } catch (e) {
-      console.warn('failed to set player controls:', e);
-      setTimeout(() => updatePlayerControls(player, canNext, canPrev), 100);
-    }
-    player.autoplay = autoplay || (autoplayQueue && !!queueLen);
+    // TODO: detect Nebula queue and make autoplayQueue work
+    player.autoplay = autoplay || (autoplayQueue);
     try {
       if (player.autoplay) await player.play();
       else player.pause();
@@ -218,11 +210,9 @@ const addPlayerControls = async (player: Player) => {
     for (let i = 0; i < oursComponents.length; i++) {
       if (ours[i] !== null) continue;
       if (oursComponents[i] === 'queue-prev') {
-        ours[i] = await createQueueButton(player, false);
-        left.appendChild(ours[i]);
+        // TODO: map to Nebula button?
       } else if (oursComponents[i] === 'queue-next') {
-        ours[i] = await createQueueButton(player, true);
-        left.appendChild(ours[i]);
+        // TODO: map to Nebula button?
       } else if (oursComponents[i] === 'speeddial') {
         ours[i] = await createSpeedDial(player, options);
         left.appendChild(ours[i]);
@@ -263,15 +253,7 @@ const addPlayerControls = async (player: Player) => {
   }
 };
 
-export const updatePlayerControls = (player: Player, canNext: boolean, canPrev: boolean) => {
-  if (!player) return;
-  console.debug(player, 'canGoNext?', canNext, 'canGoPrev?', canPrev);
-  toggleQueueButton(player, true, canNext);
-  toggleQueueButton(player, false, canPrev);
-};
-
 const onPlayerEnded = async (player: Player) => {
-  sendMessage(Message.QUEUE_NEXT, null, false);
   if (player.closest('#video-player').querySelector('.enhancer-queue-control-next')?.classList.contains('disabled')) {
     console.dev.log('Ended: updating controls');
     const replay = player.closest('#video-player').querySelector('button[aria-label="Replay"]');
@@ -339,14 +321,6 @@ const keydownHandler = (e: KeyboardEvent) => {
       break;
     case ' ': // normally handled by video.js, but they don't use capture, see #12
       if (player.paused) player.play(); else player.pause();
-      break;
-    case 'n':
-    case 'N':
-      sendMessage(Message.QUEUE_NEXT, null, false);
-      break;
-    case 'p':
-    case 'P':
-      sendMessage(Message.QUEUE_PREV, null, false);
       break;
     case 'z':
     case 'Z': {

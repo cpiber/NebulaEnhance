@@ -1,11 +1,7 @@
 // Internal
 export const enum Message {
-  QUEUE_NEXT = 'queueGotoNext',
-  QUEUE_PREV = 'queueGotoPrev',
-
   GET_STORAGE = 'getStorage',
   GET_MESSAGE = 'getMessage',
-  GET_QSTATUS = 'getQueueStatus',
 
   REGISTER_LISTENER = 'registerListener',
 
@@ -19,10 +15,8 @@ export const enum Message {
   PAUSE_YT_VIDEO = 'YTpauseVideo',
   MUTE_YT_VIDEO = 'YTmuteVideo',
 }
-export const isQueueMessage = (msg: string) => msg.startsWith('queue');
 
 export const enum Event {
-  QUEUE_CHANGE = 'queueChange',
   STORAGE_CHANGE = 'storageChange',
 }
 

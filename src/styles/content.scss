@@ -129,19 +129,6 @@ a[href^='/videos/'][aria-hidden] {
   }
 }
 
-div.nebula-watch-later {
-  @include mixins.mobile {
-    >div {
-      background-color: black;
-      color: white;
-    }
-
-    svg:first-child {
-      display: unset;
-    }
-  }
-}
-
 .enhancer-hiddenVideo {
   position: relative;
 
@@ -329,18 +316,6 @@ button.enhancer-hidden {
 
 body > .watch-on-nebula {
   display: none !important;
-}
-
-a.enhancer-queueButtonAll {
-  opacity: 1;
-
-  svg {
-    #main,
-    #outline {
-      fill: white;
-      fill: currentcolor;
-    }
-  }
 }
 
 div.enhancer-creator-settings-wrap {

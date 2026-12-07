@@ -3,8 +3,7 @@ import { Event, Message } from './constants';
 import { clone, parseTypeObject } from './helpers';
 
 export function sendMessage(name: Message.GET_MESSAGE, data: { message: string; }): Promise<string>;
-export function sendMessage(name: Message.GET_QSTATUS): Promise<{ canNext: boolean, canPrev: boolean, position: number, length: number; }>;
-export function sendMessage<T>(name: Exclude<Message, Message.GET_MESSAGE | Message.GET_QSTATUS>, data?: { [key: string]: any; }, expectAnswer?: boolean, skipOriginCheck?: boolean): Promise<T>;
+export function sendMessage<T>(name: Exclude<Message, Message.GET_MESSAGE>, data?: { [key: string]: any; }, expectAnswer?: boolean, skipOriginCheck?: boolean): Promise<T>;
 export function sendMessage<T>(name: Message, data?: { [key: string]: any; }, expectAnswer = true, skipOriginCheck = false) {
   console.dev.debug('Sending message', name, 'with data', data);
   if (!expectAnswer) {
@@ -31,9 +30,8 @@ export function sendMessage<T>(name: Message, data?: { [key: string]: any; }, ex
 }
 
 export type Listener<R = any, E = any> = (res: R, err: E) => void;
-export function sendEventHandler(event: Event.QUEUE_CHANGE, listener: Listener<{ canNext: boolean, canPrev: boolean; }>, skipOriginCheck?: boolean): void;
 export function sendEventHandler(event: Event.STORAGE_CHANGE, listener: Listener<Parameters<Parameters<Browser['storage']['onChanged']['addListener']>[0]>>, skipOriginCheck?: boolean): void;
-export function sendEventHandler(event: Exclude<Event, Event.QUEUE_CHANGE | Event.STORAGE_CHANGE>, listener: Listener, skipOriginCheck?: boolean): void;
+export function sendEventHandler(event: Exclude<Event, Event.STORAGE_CHANGE>, listener: Listener, skipOriginCheck?: boolean): void;
 export function sendEventHandler(event: Event, listener: Listener, skipOriginCheck = false) {
   console.dev.debug('Registering remote listener for', event);
   const e = `enhancer-event-${event}-${Math.random().toString().substring(2)}`;

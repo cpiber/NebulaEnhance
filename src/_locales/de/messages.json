@@ -435,42 +435,6 @@
     "message": "Frame nach vorne",
     "description": "Notification text für 'frame back' Aktion"
   },
-  "pageAddToQueue": {
-    "message": "Zur Warteschlange hinzufügen",
-    "description": "Versteckter Hinweis fürs hinzufügen zur Warteschlange."
-  },
-  "pageAddAllToQueue": {
-    "message": "Alle zur Warteschlange hinzufügen",
-    "description": "Hidden hint for queue all button."
-  },
-  "pageNothingToPlay": {
-    "message": "Nichts am abspielen",
-    "description": "Titel der Warteschlange wenn leer."
-  },
-  "pageShareQueue": {
-    "message": "Teilen",
-    "description": "Titel für Teilen-Popup."
-  },
-  "pageShareLink": {
-    "message": "Link",
-    "description": "Beschriftung für Feld mit Teilen-Link."
-  },
-  "pageShareStartHere": {
-    "message": "Mit diesem Titel starten",
-    "description": "Ob mit dem aktuellen Titel begonnen werden soll (Teilen)."
-  },
-  "pageQueueClearConfirm": {
-    "message": "Warteschlange wirklich leeren?",
-    "description": "Bestätigungs-Frage zum Leeren der Warteschlange."
-  },
-  "pageQueueNext": {
-    "message": "Nächstes",
-    "description": "Videospieler Hinweis für nächstes Video."
-  },
-  "pageQueuePrev": {
-    "message": "Voriges",
-    "description": "Videospieler Hinweis für voriges Video."
-  },
   "pageWatchOnNebula": {
     "message": "Auf Nebula ansehen",
     "description": "Watch on Nebula button auf youtube."
