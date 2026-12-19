@@ -1,5 +1,6 @@
 import type { History } from 'history';
 import { Settings, builtin as builtinComponents, slot as componentSlot, toSorted as componentsSorted, ours as oursComponents, setDefaultIds } from './components';
+import { AmbientLight } from './components/ambient';
 import { findTime } from './components/htmlhelper';
 import createSpeedDial from './components/speeddial';
 import attachVolumeText, { toggleVolumeShow } from './components/volume';
@@ -14,6 +15,7 @@ const optionsDefaults = {
   autoplayQueue: false,
   volumeEnabled: false,
   volumeShow: false,
+  ambientLight: false,
   volumeChange: 0.1,
   volumeLog: false,
   playerSettings: {} as Partial<Settings>,
@@ -21,6 +23,7 @@ const optionsDefaults = {
   preferredQuality: 1080,
 };
 let options = { ...optionsDefaults };
+const ambient = new AmbientLight();
 let lastPositon: number | undefined = undefined;
 const msgs: Record<string, string> = {};
 
@@ -76,6 +79,7 @@ export const init = async () => {
     if (!player) return;
     player.autoplay = options.autoplay;
     toggleVolumeShow(player, options.volumeShow);
+    ambient.toggle(player, options.ambientLight);
     await addPlayerControls(player);
     setPlayerQuality();
   });
@@ -112,6 +116,8 @@ const initPlayer = async () => {
       await new Promise(resolve => setTimeout(resolve, 10)); // ensure addPlayerControls will run
     }
     await addPlayerControls(player);
+    ambient.toggle(player, options.ambientLight);
+    keepAmbient();
 
     const inQueue = !!document.querySelector('[aria-label="queue"i]');
     player.autoplay = autoplay || (autoplayQueue && inQueue);
@@ -124,6 +130,17 @@ const initPlayer = async () => {
   } finally {
     initLock = false;
   }
+};
+
+/** Nebula sometimes re-renders the player (or the page around it): put the glow back when that happens. */
+let ambientInterval = 0;
+const keepAmbient = () => {
+  if (ambientInterval) return;
+  ambientInterval = window.setInterval(() => {
+    if (!options.ambientLight || ambient.attached) return;
+    const player = findAPlayer();
+    if (player) ambient.toggle(player, true);
+  }, 1000);
 };
 
 export const findAPlayer = () => document.querySelector<Player>('#video-player video');
