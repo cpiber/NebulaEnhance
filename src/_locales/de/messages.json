@@ -79,6 +79,14 @@
     "message": "Ob beim Scrollen über den Videospieler die Lautstärke geändert werden soll. Optional in logarithmischer Skala (anstatt linear).",
     "description": "Hilfstext für Volume Scroll der Optionen Seite."
   },
+  "optionsAmbientTitle": {
+    "message": "Umgebungslicht",
+    "description": "Titel für Umgebungslicht in den Optionen."
+  },
+  "optionsAmbientHint": {
+    "message": "Füllt den Bereich um den Player mit einem sanften Schein in den Farben des Videos, wie der Ambient-Modus auf YouTube. Nur in der normalen Ansicht (nicht im Theatermodus oder Vollbild).",
+    "description": "Hinweis für Umgebungslicht in den Optionen."
+  },
   "optionsQualityTitle": {
     "message": "Automatische Videoqualität",
     "description": "Beschriftung für Quality der Optionen Seite."
