@@ -2,7 +2,7 @@ type Playback = Pick<HTMLVideoElement, 'duration' | 'currentTime' | 'playbackRat
 
 /** Wall-clock seconds until the video ends at the current playback rate, or null if unknown. */
 export const remainingSeconds = ({ duration, currentTime, playbackRate }: Playback): number | null => {
-  if (!isFinite(duration) || duration <= 0 || !isFinite(currentTime) || !(playbackRate > 0)) return null;
+  if (!Number.isFinite(duration) || duration <= 0 || !Number.isFinite(currentTime) || !(playbackRate > 0)) return null;
   return Math.max(duration - currentTime, 0) / playbackRate;
 };
 
