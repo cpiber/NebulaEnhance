@@ -79,6 +79,14 @@
     "message": "Whether to make scrolling over the player change the playback volume. Optionally in logarithmic scale (as opposed to linear).",
     "description": "Hint for Volume Scroll of options page."
   },
+  "optionsAmbientTitle": {
+    "message": "Ambient light",
+    "description": "Label for Ambient Light of options page."
+  },
+  "optionsAmbientHint": {
+    "message": "Fills the space around the player with a soft glow in the colours of the video, like the ambient mode on YouTube. Only in the normal layout (not in theater mode or fullscreen).",
+    "description": "Hint for Ambient Light of options page."
+  },
   "optionsQualityTitle": {
     "message": "Auto Video Quality",
     "description": "Label for Quality of options page."
