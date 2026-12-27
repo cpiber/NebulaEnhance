@@ -29,8 +29,6 @@ Please be aware that both Mozilla and Google need to verify my changes before ma
 # Features
 
 **Page**
-- Queue: Add videos to watch queue
-- Share: Queue is shareable -- Bookmark and Share your list!
 - YouTube Link: This extension can try to find the corresponding YouTube video (enable in settings)
 - Watch on Nebula: On any YouTube video page tries to find the corresponding Nebula video (enable in settings)
   - Optionally automatically open it in a new tab
@@ -38,11 +36,12 @@ Please be aware that both Mozilla and Google need to verify my changes before ma
 - RSS: Add feed button to creator page
 - Style visited links to mark watched videos
 - ~~Theatre Mode: Make the player fit the page better~~ Now natively supported
+- ~~Queue: Add videos to watch queue~~ Now natively supported
 
 **Player**
 - Quick dial to set speed: New button in player to increase/decrease speed by scrolling
 - Scroll over player to set volume (enable in settings)
-- Toggle time display between current/remaining time
+- Ambient light: Show a ring of light around the video player matching video content (enable in settings)
 - Control Nebula video autoplay
 - Keyboard shortcuts: Additional shortcuts in video player ([see this page](keybinds.md))
 - ~~Default playback speed and volume, subtitles~~ Now natively supported

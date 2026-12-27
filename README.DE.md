@@ -25,8 +25,6 @@ Bitte beachten Sie, dass sowohl Mozilla als auch Google meine Änderungen überp
 # Features
 
 **Seite**
-- Queue: Füge Videos einfach zu einer Warteschlange hinzu
-- Teilen: Schlange kann jetzt geteilt werden -- Teilen Sie Ihre Liste oder legen Sie Lesezeichen dafür an!
 - YouTube Link: Die Erweiterung kann versuchen, das passende YouTube-Video zu finden (Aktivierung in den Einstellungen)
 - Watch on Nebula: Auf jeder YouTube Video-Seite wird versucht, das passende Nebula Video zu finden (Aktivierung in den Einstellungen)
   - Optional auch automatisch direkt in neuem Tab öffnen
@@ -34,11 +32,12 @@ Bitte beachten Sie, dass sowohl Mozilla als auch Google meine Änderungen überp
 - RSS: Feed button für Kanäle
 - Markiert besuchte Links (angesehene Videos)
 - ~~Theater Modus: Videospieler wird besser an die Seite angepasst~~ Jetzt nativ unterstützt
+- ~~Queue: Füge Videos einfach zu einer Warteschlange hinzu~~ Jetzt nativ unterstützt
 
 **Videospieler**
 - "Quick dial" für Abspielgeschwindigkeit: Ein neuer Knopf im Videospieler erlaubt es per Mausrad die Geschwindigkeit zu verändern
 - Scroll über Videospieler um Lautstärke zu ändern (Aktivierung in den Einstellungen)
-- Zeit-Anzeige lässt sich zwischen aktueller und verbleibender Zeit wechseln
+- Umgebungslicht: Zeige Schein um Video-Spieler, passend zum Videoinhalt (Aktivierung in den Einstellungen)
 - Kontrolle über Video Autoplay
 - Keyboard Shortcuts: Tastaturkürzel für einfachere und schnellere Bedienung ([siehe diese Seite in English](keybinds.md))
 - ~~Standard Abspielgeschwindigkeit und Lautstärke: Erlaubt es, standardmäßig Videos mit anderer Geschwindigkeit und Lautstärke abzuspielen~~ Jetzt nativ unterstützt
