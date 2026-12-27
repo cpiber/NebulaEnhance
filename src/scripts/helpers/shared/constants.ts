@@ -38,3 +38,9 @@ export const QualityType = {
   PreferredChooseHigher: 'PreferredChooseHigher',
   PreferredChooseLower: 'PreferredChooseLower',
 } as const;
+
+export const HideInSlider = {
+  GrayOverlay: 'GrayOverlay',
+  Invisible: 'Invisible',
+  HideDangerously: 'HideDangerously',
+} as const;

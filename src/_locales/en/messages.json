@@ -351,6 +351,30 @@
     "message": "Set the maximum number of visible videos per creator. Useful if 'Hide watched' is enabled, to avoid pages filling with a single creator. Set to 0 to disable the limit.",
     "description": "Hint for Show at most videos of options page."
   },
+  "optionsHideInSliderTitle": {
+    "message": "Hiding in sliders",
+    "description": "Label for Hide in Slider of options page."
+  },
+  "optionsHideInSliderLabel": {
+    "message": "How to handle hidden videos in sliders",
+    "description": "Label for Hide in Slider of options page."
+  },
+  "optionsHideInSliderHint": {
+    "message": "In video list pages, videos can simply be hidden. In sliders (e.g. on the homepage), this can lead to logic or visual failures. Instead, select how to visually overlay the video here.",
+    "description": "Hint for Hide in Slider of options page."
+  },
+  "optionsHideInSliderGrayOverlay": {
+    "message": "Gray Overlay",
+    "description": "Label for Hide in Slider GrayOverlay of options page."
+  },
+  "optionsHideInSliderInvisible": {
+    "message": "Invisible",
+    "description": "Label for Hide in Slider Invisible of options page."
+  },
+  "optionsHideInSliderHideDangerously": {
+    "message": "Hide anyway (dangerous)",
+    "description": "Label for Hide in Slider HideDangerously of options page."
+  },
   "optionsCustomScriptPageTitle": {
     "message": "Custom script for page",
     "description": "Label for adding custom scripts to webpage of options page."

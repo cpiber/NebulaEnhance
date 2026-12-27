@@ -1,5 +1,5 @@
 import { creatorLink, isPlusContent, isWatchProgress, uploadDurationLocation, uploadTimeLocation, watchProgressLocation } from '../../helpers/locations';
-import { BrowserMessage, calcOuterBounds, debounce, explicitHistoryPageRegex, getBase, getBrowserInstance, getFromStorage, injectScript, isVideoListPage, isVideoPage, parseDuration, setToStorage, toTimeString, uploadIsBefore, uploadIsLongerThan, videoselector, ytvideo } from '../../helpers/sharedExt';
+import { BrowserMessage, HideInSlider, calcOuterBounds, debounce, explicitHistoryPageRegex, getBase, getBrowserInstance, getFromStorage, injectScript, isVideoListPage, isVideoPage, parseDuration, setToStorage, toTimeString, uploadIsBefore, uploadIsLongerThan, videoselector, ytvideo } from '../../helpers/sharedExt';
 import { loadPrefix, xhrPrefix } from '../../page/dispatcher';
 import { CreatorSettings, addCreatorSettings, init as initCreator } from './creator-settings';
 import { handle } from './message';
@@ -16,6 +16,7 @@ const optionsDefaults = {
   showAtMostVideos: 0,
   creatorSettings: {} as Record<string, CreatorSettings>,
   visitedColor: '',
+  hideInSlider: HideInSlider.GrayOverlay as keyof typeof HideInSlider,
 };
 let options = { ...optionsDefaults };
 
@@ -77,14 +78,25 @@ export const nebula = async () => {
 };
 
 const setStyles = () => {
-  const { visitedColor, gridAsList } = options;
+  const { visitedColor, gridAsList, hideInSlider } = options;
   document.body.classList.toggle('enhancer-videoGridAsList', gridAsList);
   document.getElementById('enhancer-styles')?.remove();
 
   // set hidden creator overlay content from translation
   const s = document.createElement('style');
   s.id = 'enhancer-styles';
-  s.textContent = `.enhancer-hiddenVideo::after { content: ${JSON.stringify(msg('pageCreatorHidden'))}; }`;
+  switch (hideInSlider) {
+    case HideInSlider.HideDangerously:
+      s.textContent = '.enhancer-hiddenVideo { display: none; }';
+      break;
+    case HideInSlider.Invisible:
+      s.textContent = '.enhancer-hiddenVideo { opacity: 0; } .enhancer-hiddenVideo, .enhancer-hiddenVideo * { pointer-events: none; }';
+      break;
+    case HideInSlider.GrayOverlay:
+    default:
+      s.textContent = `.enhancer-hiddenVideo::after { content: ${JSON.stringify(msg('pageCreatorHidden'))}; }`;
+      break;
+  }
   const c = visitedColor.split(';')[0];
   if (c) s.textContent += `\n:root { --visited-color: ${c}; }\na[href^='/videos/']:visited > div > * /* video link */ { color: var(--visited-color); }`;
   document.head.appendChild(s);

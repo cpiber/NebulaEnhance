@@ -1,5 +1,5 @@
 import { purgeCacheIfNecessary } from '../background/ext';
-import { QualityType, arrFromLengthy, getBrowserInstance, getFromStorage, parseTimeString, toTimeString } from '../helpers/sharedExt';
+import { HideInSlider, QualityType, arrFromLengthy, getBrowserInstance, getFromStorage, parseTimeString, toTimeString } from '../helpers/sharedExt';
 
 export class Settings {
   private static instance: Settings = null;
@@ -24,6 +24,7 @@ export class Settings {
   hideVideosEnabled: HTMLInputElement = undefined;
   hideVideosPerc: HTMLInputElement = undefined;
   showAtMostVideos: HTMLInputElement = undefined;
+  hideInSlider: HTMLSelectElement = undefined;
   customScriptPage: HTMLTextAreaElement = undefined;
   showChangelogs: HTMLInputElement = undefined;
   visitedColor: HTMLInputElement = undefined;
@@ -53,6 +54,13 @@ export class Settings {
       option.value = QualityType[opt];
       option.text = getBrowserInstance().i18n.getMessage('optionsQuality' + QualityType[opt]);
       this.qualityType.appendChild(option);
+    }
+
+    for (const opt of Object.keys(HideInSlider)) {
+      const option = document.createElement('option');
+      option.value = HideInSlider[opt];
+      option.text = getBrowserInstance().i18n.getMessage('optionsHideInSlider' + HideInSlider[opt]);
+      this.hideInSlider.appendChild(option);
     }
   }
 
@@ -84,6 +92,8 @@ export const toData = async (useDefaults = false) => {
 
   if (!((data.qualityType as string) in QualityType))
     data.qualityType = QualityType.Off;
+  if (!((data.hideInSlider as string) in HideInSlider))
+    data.hideInSlider = HideInSlider.GrayOverlay;
 
   data.visitedColor = (data.visitedColor as string).split(';')[0].trim();
   els.visitedColor.value = data.visitedColor;
