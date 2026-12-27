@@ -1,6 +1,7 @@
 import type { History } from 'history';
 import { Settings, builtin as builtinComponents, slot as componentSlot, toSorted as componentsSorted, ours as oursComponents, setDefaultIds } from './components';
 import { AmbientLight } from './components/ambient';
+import { endTimeText } from './components/endtime';
 import { findTime } from './components/htmlhelper';
 import createSpeedDial from './components/speeddial';
 import attachVolumeText, { toggleVolumeShow } from './components/volume';
@@ -66,6 +67,7 @@ export const init = async () => {
   msgs['playerFrameForward'] = await sendMessage(Message.GET_MESSAGE, { message: 'playerFrameForward' });
   msgs['playerSpeed'] = await sendMessage(Message.GET_MESSAGE, { message: 'playerSpeed' });
   msgs['playerCaps'] = await sendMessage(Message.GET_MESSAGE, { message: 'playerCaps' });
+  msgs['playerEndsAt'] = await sendMessage(Message.GET_MESSAGE, { message: 'playerEndsAt' });
 
   onStorageChange(async changed => {
     console.dev.log('Options changed');
@@ -118,6 +120,7 @@ const initPlayer = async () => {
     await addPlayerControls(player);
     ambient.toggle(player, options.ambientLight);
     keepAmbient();
+    watchControls();
 
     const inQueue = !!document.querySelector('[aria-label="queue"i]');
     player.autoplay = autoplay || (autoplayQueue && inQueue);
@@ -261,8 +264,50 @@ const addPlayerControls = async (player: Player) => {
     }
 
     attachVolumeText(player, controls, options);
+    attachEndTime(player, builtins[builtinComponents.indexOf('time')]);
   } finally {
     playerControlLock = false;
+  }
+};
+
+/** Hovering the time display shows the wall-clock time the video ends at, at the current speed. */
+const attachEndTime = (player: Player, time: Element | null) => {
+  if (!(time instanceof HTMLElement) || time.dataset.enhancerEndTime) return;
+  time.dataset.enhancerEndTime = 'true';
+  time.addEventListener('mouseenter', () => {
+    const text = endTimeText(player, msgs['playerEndsAt']);
+    if (text) time.title = text;
+    else time.removeAttribute('title');
+  });
+};
+
+/*
+ * Nebula re-renders the player controls on some layout changes (e.g. toggling theater mode), which drops the
+ * buttons we added and the ids we set. Watch for that and add them again.
+ */
+let controlsObserver: MutationObserver | null = null;
+let reattachTimer = 0;
+const watchControls = () => {
+  if (controlsObserver) return;
+  controlsObserver = new MutationObserver(() => {
+    if (reattachTimer) return;
+    reattachTimer = window.setTimeout(() => {
+      reattachTimer = 0;
+      reattachControls();
+    }, 150);
+  });
+  controlsObserver.observe(document.body, { childList: true, subtree: true });
+};
+export const reattachControls = async () => {
+  if (!document.querySelector('#video-controls') || document.getElementById('speeddial')) return;
+  const player = findAPlayer();
+  if (!player) return;
+  try {
+    console.dev.log('Player controls were re-rendered, adding ours again');
+    await waitForButtonsAndSetIds(20);
+    await addPlayerControls(player);
+  } catch (err) {
+    console.debug('Could not re-add player controls:', err);
   }
 };
 
