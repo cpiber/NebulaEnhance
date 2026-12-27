@@ -504,8 +504,8 @@
     "description": "Text für `hiding` notification."
   },
   "pageCreatorHidden": {
-    "message": "Kanal wurde von Ihnen versteckt",
-    "description": "Hinweis zu verstecktem Kanal."
+    "message": "Von Ihnen versteckt",
+    "description": "Hinweis zu verstecktem Kanal oder Video."
   },
   "pageHideAfter": {
     "message": "Videos verstecken, die älter sind als:",

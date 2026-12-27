@@ -508,8 +508,8 @@
     "description": "Text for `hiding` notification."
   },
   "pageCreatorHidden": {
-    "message": "Creator hidden by you",
-    "description": "Hint on hidden creator."
+    "message": "Hidden by you",
+    "description": "Hint on hidden creator or video."
   },
   "pageHideAfter": {
     "message": "Hide Videos older than:",
