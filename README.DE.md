@@ -39,9 +39,9 @@ Bitte beachten Sie, dass sowohl Mozilla als auch Google meine Änderungen überp
 - Scroll über Videospieler um Lautstärke zu ändern (Aktivierung in den Einstellungen)
 - Umgebungslicht: Zeige Schein um Video-Spieler, passend zum Videoinhalt (Aktivierung in den Einstellungen)
 - Kontrolle über Video Autoplay
+- Zielqualitäten: Erlaubt es, bevorzugte Videoqualität(en) zu setzen
 - Keyboard Shortcuts: Tastaturkürzel für einfachere und schnellere Bedienung ([siehe diese Seite in English](keybinds.md))
 - ~~Standard Abspielgeschwindigkeit und Lautstärke: Erlaubt es, standardmäßig Videos mit anderer Geschwindigkeit und Lautstärke abzuspielen~~ Jetzt nativ unterstützt
-- ~~Zielqualitäten: Erlaubt es, bevorzugte Videoqualität(en) zu setzen~~ Jetzt nativ unterstützt
 
 **Custom scripts**
 - Benutzerdefinierte Scripts, die auf der Webseite ausgeführt werden

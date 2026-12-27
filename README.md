@@ -43,9 +43,9 @@ Please be aware that both Mozilla and Google need to verify my changes before ma
 - Scroll over player to set volume (enable in settings)
 - Ambient light: Show a ring of light around the video player matching video content (enable in settings)
 - Control Nebula video autoplay
+- Target qualities: Set the preferred video quality or qualities
 - Keyboard shortcuts: Additional shortcuts in video player ([see this page](keybinds.md))
 - ~~Default playback speed and volume, subtitles~~ Now natively supported
-- ~~Target qualities: Set the preferred video quality or qualities~~ Now natively supported
 
 **Custom scripts**
 - Execute custom JavaScript code on the web page (MV2 only)
