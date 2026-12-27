@@ -423,6 +423,10 @@
     "message": "New Speed",
     "description": "'Speed' text in popup."
   },
+  "playerEndsAt": {
+    "message": "Ends at",
+    "description": "Text before the wall-clock time at which the video ends (speed dial tooltip and time display)."
+  },
   "playerFrameBack": {
     "message": "Jump frame back",
     "description": "Notification text for 'frame back' action"

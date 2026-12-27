@@ -423,6 +423,10 @@
     "message": "Neue Geschwindigkeit",
     "description": "'Speed' text im popup."
   },
+  "playerEndsAt": {
+    "message": "Endet um",
+    "description": "Text vor der Uhrzeit, zu der das Video endet (Tooltip des Geschwindigkeitsreglers und Zeitanzeige)."
+  },
   "playerFrameBack": {
     "message": "Frame zurück",
     "description": "Notification text für 'frame back' Aktion"

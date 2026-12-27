@@ -1,18 +1,21 @@
 import iconSpeed from '../../../icons/speed.svg';
 import { Message, sendMessage } from '../../helpers/shared';
 import type { Player } from '../player';
+import { endTimeText } from './endtime';
 import { newButton } from './htmlhelper';
 import { Tooltip } from './tooltip';
 
 const createSpeedDial = async (player: Player, options: { playbackChange: number; }) => {
   const speedMsg = `${await sendMessage(Message.GET_MESSAGE, { message: 'playerNewSpeed' })}:`;
   const speed = await sendMessage(Message.GET_MESSAGE, { message: 'playerSpeed' });
+  const endsAt = await sendMessage(Message.GET_MESSAGE, { message: 'playerEndsAt' });
 
   const button = newButton(speed, 'speeddial', iconSpeed);
   const tooltip = new Tooltip(button, 'speed').appendToPlayer(player);
 
   const updateTooltip = () => {
-    tooltip.setText(`${speed}: ${player.playbackRate}`);
+    const end = endTimeText(player, endsAt);
+    tooltip.setText(`${speed}: ${player.playbackRate}${end ? ` · ${end}` : ''}`);
   };
   const updatePlaybackrate = (rate: number) => {
     player.playbackRate = rate;
@@ -40,6 +43,7 @@ const createSpeedDial = async (player: Player, options: { playbackChange: number
   button.addEventListener('wheel', scroll, { passive: false });
   button.addEventListener('click', click);
   window.addEventListener('resize', updateTooltip);
+  player.addEventListener('ratechange', updateTooltip);
   return button;
 };
 export default createSpeedDial;
