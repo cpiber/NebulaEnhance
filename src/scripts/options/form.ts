@@ -35,7 +35,7 @@ form.addEventListener('submit', e => {
 window.addEventListener('beforeunload', saveDirect);
 
 // autosave
-Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')).forEach(e => {
+Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('input, textarea, select')).forEach(e => {
   e.addEventListener('focusout', delayedSave);
   e.addEventListener('change', delayedSave);
   e.addEventListener('keyup', delayedSave);
