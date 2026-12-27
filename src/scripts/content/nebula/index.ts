@@ -123,7 +123,7 @@ const doVideoActions = debounce(() => {
         }
         if (!hide || isHidden) return;
         // in slider, show "hidden by you" to avoid empty/broken sliders
-        if (el.parentElement.parentElement?.dataset?.layoutWithArrows !== 'true') el.parentElement.style.display = 'none';
+        if (!el.parentElement.parentElement?.dataset?.layoutWithArrows) el.parentElement.style.display = 'none';
         else el.parentElement.classList.add('enhancer-hiddenVideo');
       });
       const anyRemoved = !!toRemove.find(x => x.hide && !x.isHidden);
