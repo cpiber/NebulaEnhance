@@ -58,17 +58,20 @@ export const setDefaultIds = () => {
   console.dev.debug('Player elements left', left, 'right', right);
   if (left.length != 3 && left.length != 5)
     throw new Error(`Expected 3 or 5 buttons on left, got ${left.length}`);
-  const hasChromecast = document.querySelector('#video-controls [aria-label="Chromecast"]');
-  if (hasChromecast) {
-    if (right.length != 6 && right.length != 7)
-      throw new Error(`Chromecast detected, expected 6 or 7 buttons on right, got ${right.length}`);
-  } else if (right.length != 5 && right.length != 6)
-    throw new Error(`No Chromecast detected, expected 5 or 6 buttons on right, got ${right.length}`);
-  const expectNoSubtitle = hasChromecast ? right.length === 6 : right.length === 5;
+  const hasChromecast = !!document.querySelector('#video-controls [aria-label="Chromecast"]');
+  const hasTheaterMode = !!document.querySelector('#video-controls [data-shortcuts$=",t"i]');
+  const hasPictureInPicture = !!document.exitPictureInPicture;
+  const expected = 7 - (hasChromecast ? 0 : 1) - (hasTheaterMode ? 0 : 1) - (hasPictureInPicture ? 0 : 1);
+  if (right.length != expected && right.length != expected - 1)
+    throw new Error(`Expected ${expected} or ${expected - 1} buttons on right, got ${right.length} (Chromecast? ${hasChromecast}, Theater Mode? ${hasTheaterMode}, PiP? ${hasPictureInPicture})`);
+  const expectNoSubtitle = right.length !== expected;
+  console.dev.log(`Got ${right.length} buttons on right (Chromecast? ${hasChromecast}, Theater Mode? ${hasTheaterMode}, PiP? ${hasPictureInPicture}) -> subtitle? ${!expectNoSubtitle}`);
   const givenLeft = builtin.slice(0, 5)
     .filter(left.length === 3 ? e => e.indexOf('queue') < 0 : () => true);
   const givenRight = builtin.slice(5)
     .filter(hasChromecast ? () => true : e => e != 'chromecast-button')
+    .filter(hasTheaterMode ? () => true : e => e != 'theater-mode-button')
+    .filter(hasPictureInPicture ? () => true : e => e != 'picture-in-picture-button')
     .filter(expectNoSubtitle ? e => e != 'subtitles-toggle-button' : () => true);
   if (givenLeft.length != left.length)
     throw new Error(`Logic error (left), found ${left.length} expected ${givenLeft.length}`);

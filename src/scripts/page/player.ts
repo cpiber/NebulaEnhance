@@ -194,7 +194,7 @@ const waitForPlayerControls = (player: Player, maxiter: number | null = 10) => n
     }
     const sub = player.closest('#video-player').querySelectorAll<HTMLElement>('#toggle-play-button, #volume-toggle-button, #auto-play-switch, #subtitles-toggle-button, #settings-button, #theater-mode-button, #fullscreen-mode-button');
     console.debug('found player controls:', sub);
-    if (sub.length === 7) {
+    if (sub.length >= 6) {
       window.clearInterval(i);
       resolve(sub);
     }
