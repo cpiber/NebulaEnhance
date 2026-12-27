@@ -11,6 +11,7 @@ export class Settings {
   volumeLog: HTMLInputElement = undefined;
   volumeShow: HTMLInputElement = undefined;
   volumeChange: HTMLInputElement = undefined;
+  ambientLight: HTMLInputElement = undefined;
   qualityType: HTMLSelectElement = undefined;
   preferredQuality: HTMLInputElement = undefined;
   gridAsList: HTMLInputElement = undefined;
