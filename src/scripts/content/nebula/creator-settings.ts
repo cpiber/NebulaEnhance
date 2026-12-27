@@ -33,6 +33,13 @@ export const init = () => {
   document.querySelectorAll('.creator-settings-modal').forEach(e => e.remove());
 };
 
+const createContainer = (parent?: HTMLElement) => {
+  if (!parent) return null;
+  const child = parent.appendChild(document.createElement('div'));
+  child.className = 'enhancer-creator-settings-wrap-container';
+  return child;
+};
+
 export const addCreatorSettings = async () => {
   document.querySelectorAll('.enhancer-creator-settings-wrap').forEach(e => e.remove());
   document.querySelectorAll('.enhancer-creator-settings, .enhancer-rss').forEach(e => e.remove());
@@ -45,9 +52,9 @@ export const addCreatorSettings = async () => {
   const container = h1?.parentElement;
   if (!container) {
     // originals
-    const startWatching = document.querySelector('a[href^="/videos/"] > svg');
+    const startWatching = document.querySelector('a[href^="/videos/"] > div > svg')?.parentElement?.parentElement;
     // if trailer button is present, there will be a sibling with a container. Otherwise, just place it next to the follow button without container
-    const buttonContainer = startWatching?.parentElement?.parentElement?.nextElementSibling ?? startWatching?.parentElement?.parentElement?.parentElement;
+    const buttonContainer = startWatching?.parentElement?.nextElementSibling ?? createContainer(startWatching?.parentElement?.parentElement);
     if (!buttonContainer) return;
 
     const divSettings = buttonContainer.appendChild(document.createElement('div'));

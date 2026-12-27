@@ -255,34 +255,58 @@ div.enhancer-creator-settings-wrap {
     }
   }
 
+  &-container {
+    display: flex;
+
+    // margin-left: 20px;
+
+    @media only screen and (width <= 573px) {
+      justify-content: center;
+      width: 100%;
+      justify-items: center;
+      margin-left: 0;
+      margin-bottom: 18px;
+    }
+  }
+
   button, a {
+    border-style: solid;
+    border-radius: 100px;
     cursor: pointer;
     pointer-events: all;
     text-align: center;
+    width: auto;
     transition-property: all;
-    font-size: 11px;
-    line-height: 14px;
-    font-weight: 600;
-    text-shadow: rgb(0 66 102 / 0.25) 0 0.5px 3px;
+    border-width: 0;
+    min-height: 40px;
+
+    --typography-name: label/large/medium;
+
+    font-style: var(--ht-foundation-typography-font-style-medium);
+    font-size: var(--ht-typography-font-size-default);
+    font-weight: 500;
+    line-height: var(--ht-typography-line-height-heading-small);
+    border-color: var(--ht-color-border-action-borderless-static-active);
+    background-color: var(--ht-color-background-action-borderless-static-active);
+    color: var(--ht-color-text-action-borderless-static-active);
+
+    --focus-visible-outline-color: var(--ht-color-background-action-primary-static-active);
+
     position: relative;
-    width: 32px;
-    height: 32px !important;
-    background: transparent;
+    padding: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: medium;
-    color: rgb(255 255 255);
-    margin: 0;
 
     --focus-visible-outline-offset: -3px;
     --focus-visible-border-radius: 7px;
 
-    padding: 6px;
-    border-radius: var(--focus-visible-border-radius);
-
-    &:hover {
-      background: none;
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        border-color: var(--ht-color-border-action-borderless-static-hovered);
+        background-color: var(--ht-color-background-action-borderless-static-hovered);
+        color: var(--ht-color-text-action-borderless-static-hovered);
+      }
     }
 
     @media only screen and (width >= 574px) {
@@ -292,14 +316,14 @@ div.enhancer-creator-settings-wrap {
       margin-right: 24px;
     }
     @media only screen and (width <= 573px) {
-      width: 48px;
-      height: 48px !important;
+      width: 40px;
+      height: 40px !important;
       margin-left: 24px;
       margin-right: 24px;
     }
     @media (hover: hover) and (pointer: fine) {
-      width: 48px;
-      height: 48px !important;
+      width: 40px;
+      height: 40px !important;
     }
     @media (hover: hover) and (pointer: fine) {
       @media only screen and (width >= 574px) {
@@ -368,8 +392,7 @@ div.enhancer-creator-settings-wrap {
 
   a.enhancer-rss {
     svg {
-      width: 32px;
-      height: 32px;
+      scale: 1.333;
       
       path:not(:last-child) {
         fill: none;
